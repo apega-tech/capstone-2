@@ -54,14 +54,16 @@ public class Menu {
             "Pepino", // SLICED CUCUMBERS
             "Aguacate", // AVOCADO
             "Guineo", // GREEN BANANAS
-            "Empanadas (Pollo / Res / Queso)", // (CHICKEN / BEEF / CHEESE)
+            "Pastelito de Pollo", // CHICKEN EMPANADA
+            "Pastelito de Res", // BEEF EMPANADA
+            "Pastelito de Queso", // CHEESE EMPANADA
             "Quipes", // DOMINICAN BULGUR WHEAT CROQUETTES
             "Lechuga" // LETTUCE
     };
     private static final String[] CONDIMENTS = {
             "Salsa Rosada", // MAYOKETCHUP/PINK SAUCE
             "Picante", // HOT SAUCE
-            "Kétchup",
+            "Cachu", // KETCHUP
             "Mayonesa",
             "Wasakaka", //DOMINICAN HERB VINAIGRETTE
             "Chimichurri"
@@ -194,4 +196,5 @@ public class Menu {
     public static String formatMoney(BigDecimal amount){
         return "$" + String.format("%.2f", amount);
     }
+
 }
