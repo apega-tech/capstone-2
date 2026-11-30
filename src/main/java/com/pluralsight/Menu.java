@@ -188,7 +188,7 @@ public class Menu {
         return DRINK_PRICES[size - 1];
     }
     // Main sides have a single flat price so no size parameter is needed
-    public static BigDecimal[] getMainSidePrice() {
+    public static BigDecimal getMainSidePrice() {
         return MAIN_SIDE_PRICE;
     }
 
