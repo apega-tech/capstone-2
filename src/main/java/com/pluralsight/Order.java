@@ -3,12 +3,12 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 /**
- * Represents a single customer order that holds platters, drinks, and main side in insertion order.
+ * Represents a single customer order that holds platters, drinks, and main sides in insertion order.
  * Stores lines as Valuable so order stays decoupled from concrete item types and uses polymorphism.
  */
 public class Order {
     // Encapsulated list of order lines: holds any object implementing Valuable (Item, Drink, MainSide)
-    private  ArrayList<Valuable> lines;
+    private ArrayList<Valuable> lines;
 
     // Constructor: starts a brand-new order with an empty list of lines.
     public Order(){
@@ -20,19 +20,25 @@ public class Order {
         lines.add(line);
     }
 
+    // Gives back the list of lines
+    public ArrayList<Valuable> getLines(){
+        return lines;
+    }
+
     /**
      * Calculates the order total by summing getPrice() across every Valuable line.
-     * Starts at "0.00+ (not BigDecimal.ZERO) so two-decimal scale is preserved consistently
+     * Starts at "0.00" (not BigDecimal.ZERO) so the two-decimal scale is preserved consistently.
      */
     public BigDecimal getTotal(){
         BigDecimal total = new BigDecimal("0.00");
         for (int i = 0; i < lines.size(); i++) {
-            total = total.add(lines.get(i).getPrice())
+            total = total.add(lines.get(i).getPrice());
         }
-        return total
+        return total;
     }
+
     // Checks whether at least one platter (Item) is present in the order
-    public boolean hadPlatter(){
+    public boolean hasPlatter(){
         for (int i = 0; i < lines.size(); i++){
             if (lines.get(i) instanceof Item){
                 return true;
@@ -40,6 +46,7 @@ public class Order {
         }
         return false;
     }
+
     // Checks whether at least one drink or main side is present in the order
     public boolean hasDrinkOrSide() {
         for (int i = 0; i < lines.size(); i++){
@@ -56,7 +63,7 @@ public class Order {
      * Returns false for an empty order so checkout can block empty orders.
      */
     public boolean canCheckout(){
-        return hadPlatter() || hasDrinkOrSide();
+        return hasPlatter() || hasDrinkOrSide();
     }
 
     /**
@@ -69,7 +76,7 @@ public class Order {
         }
         String text = "";
         for (int i = 0; i < lines.size(); i++){
-            Valuable line = lines.size(i);
+            Valuable line = lines.get(i);
             text = text + (i + 1) + ") " + line.getDescription() + "\n";
             text = text + "   Price: " + Menu.formatMoney(line.getPrice()) + "\n";
         }

@@ -1,5 +1,4 @@
 package com.pluralsight;
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -18,12 +17,12 @@ public class ConsoleInput {
     }
 
     // Reads a whole number within [min, max] and repeats until valid
-    public int readIn(String prompt, int min, int max) {
+    public int readInt(String prompt, int min, int max) {
         int number = 0;
         boolean valid = false;
 
         while(!valid) {
-            System.out.println(prompt);
+            System.out.print(prompt);
             String text = scanner.nextLine().trim();
 
             try {
@@ -49,11 +48,11 @@ public class ConsoleInput {
             System.out.print(prompt);
             String text = scanner.nextLine().trim().toLowerCase();
 
-            if (text.equals("y" || text.equals("yes")) {
+            if (text.equals("y") || text.equals("yes")) {
                 answer = true;
                 valid = true;
-            } else if (text.equals("n" || text.equals("no")) {
-                answer = true;
+            } else if (text.equals("n") || text.equals("no")) {
+                answer = false;
                 valid = true;
             } else {
                 System.out.println("Please type y or n.");

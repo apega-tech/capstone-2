@@ -5,20 +5,20 @@ import java.math.BigDecimal;
 
 /**
  * Automated JUnit 5 tests verifying platter pricing rules, extra topping logic,
- * drink and main side prices, order totals, adn checkout eligibility rules.
+ * drink and main side prices, order totals, and checkout eligibility rules.
  */
 public class PricingTest {
     // Verifies a base platter with no toppings only charges the size price ($7.50 for Mediana)
     @Test
-    public void platterWithNoToppingsCostonlyTheSizePrice(){
+    public void platterWithNoToppingsCostsOnlyTheSizePrice(){
         Item item = new Item("Tostones", 2);
         Assertions.assertEquals(new BigDecimal("7.50"), item.getPrice());
     }
 
     /**
-     * Verifies the exact scenario from the spec: Mediana Tostones + 2x Queso Frito = $12.60
-     * Breakdown: $7.50 (base) + $2.00 (1st meat) + $1.00 (extra meat) + $1.50 (1st premium) + 0.60 (extra premium)
-      */
+     * Verifies the exact scenario from the spec: Mediana Tostones + 2x Alitas + 2x Queso Frito = $12.60
+     * Breakdown: $7.50 (base) + $2.00 (1st meat) + $1.00 (extra meat) + $1.50 (1st premium) + $0.60 (extra premium)
+     */
     @Test
     public void requiredExampleCosts1260(){
         Item item = new Item("Tostones", 2);
@@ -34,25 +34,25 @@ public class PricingTest {
     public void firstServingOfOneMeatChargesTheMeatPrice() {
         Item item = new Item("Tostones", 2);
         item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
-        Assertions.assertEquals(new BigDecimal("9.50", item.getPrice());
+        Assertions.assertEquals(new BigDecimal("9.50"), item.getPrice());
     }
 
-    // Verifies adding a second serving of the same meat charges the extra meat price ($1.00 for size 2 -> $10.50
+    // Verifies adding a second serving of the same meat charges the extra meat price ($1.00 for size 2 -> $10.50 total)
     @Test
     public void secondServingOfTheSameMeatChargesTheExtraPrice(){
         Item item = new Item("Tostones", 2);
         item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
         item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
-        Assertions.assertEquals(new BigDecimal("10.50", item.getPrice());
+        Assertions.assertEquals(new BigDecimal("10.50"), item.getPrice());
     }
 
-    // Verifies two distinct meats each charge their first-serving meat price rather that an extra price ($11.50 total)
+    // Verifies two distinct meats each charge their first-serving meat price rather than an extra price ($11.50 total)
     @Test
     public void twoDifferentMeatsEachChargeTheMeatPrice(){
         Item item = new Item("Tostones", 2);
         item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
         item.addTopping(new Topping("Salami Frito", Topping.MEAT));
-        Assertions.assertEquals(new BigDecimal("11.50", item.getPrice());
+        Assertions.assertEquals(new BigDecimal("11.50"), item.getPrice());
     }
 
     // Verifies regular toppings (even repeated) and condiments stay $0.00 ($3.50 base price for size 1)
@@ -65,7 +65,7 @@ public class PricingTest {
         Assertions.assertEquals(new BigDecimal("3.50"), item.getPrice());
     }
 
-    //Verifies removeTopping removes the most recently added serving first (extra comes off, leaving first serving)
+    // Verifies removeTopping removes the most recently added serving first (extra comes off, leaving first serving)
     @Test
     public void removingTheExtraServingLowersThePrice() {
         Item item = new Item("Tostones", 3);
@@ -76,14 +76,14 @@ public class PricingTest {
         Assertions.assertEquals(new BigDecimal("11.75"), item.getPrice());
     }
 
-    // Verifies Drink and MainSide delegate to Menu prices accurately ($3.00 for Grande drink, $1.50 for main side)
+    // Verifies Drink and MainSide use the Menu prices ($3.00 for Grande drink, $1.50 for main side)
     @Test
     public void drinkAndMainSidePricesAreCorrect(){
         Assertions.assertEquals(new BigDecimal("3.00"), new Drink("Soda", 3).getPrice());
         Assertions.assertEquals(new BigDecimal("1.50"), new MainSide("Chofán").getPrice());
     }
 
-    // Verifies Order sums polymorphic Valuable lines accurately ($3.50 + $2.50 + $1.50 = $7.50)
+    // Verifies Order adds up every line correctly ($3.50 + $2.50 + $1.50 = $7.50)
     @Test
     public void orderTotalAddsEveryLine() {
         Order order = new Order();
@@ -93,9 +93,9 @@ public class PricingTest {
         Assertions.assertEquals(new BigDecimal("7.50"), order.getTotal());
     }
 
-    // Verifies checkout blocks empty orders while allowing platter-only, drink-only,or side-only orders
+    // Verifies checkout blocks empty orders while allowing platter-only, drink-only, or side-only orders
     @Test
-    public void checkoutRuleneedsAPlatterOrADrinkOrASide(){
+    public void checkoutRuleNeedsAPlatterOrADrinkOrASide(){
         Order empty = new Order();
         Assertions.assertFalse(empty.canCheckout());
 
@@ -104,11 +104,11 @@ public class PricingTest {
         Assertions.assertTrue(drinkOnly.canCheckout());
 
         Order sideOnly = new Order();
-        drinkOnly.addLine(new MainSide("Chofán"));
-        Assertions.assertTrue(drinkOnly.canCheckout());
+        sideOnly.addLine(new MainSide("Chofán"));
+        Assertions.assertTrue(sideOnly.canCheckout());
 
         Order platterOnly = new Order();
-        drinkOnly.addLine(new Item("Yuca Frita", 2));
-        Assertions.assertTrue(drinkOnly.canCheckout());
+        platterOnly.addLine(new Item("Yuca Frita", 2));
+        Assertions.assertTrue(platterOnly.canCheckout());
     }
 }
