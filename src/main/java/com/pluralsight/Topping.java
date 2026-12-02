@@ -18,8 +18,8 @@ public class Topping {
 
     public Topping(String name, String category){
         this.name = name;
+        this.category = category;
     }
-
     public String getName(){
         return name;
     }

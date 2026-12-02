@@ -16,14 +16,14 @@ public class Menu {
      * so our lookup methods subtract 1 to match Java's 0-based array indexes.
      */
     private static final String[] ITEM_SIZE_NAMES = {
-            "PEQUEÑA", //SMALL
-            "MEDIANA", //MEDIUM
-            "GRANDE"   //LARGE
+            "PEQUEÑA ", //SMALL
+            "MEDIANA ", //MEDIUM
+            "GRANDE "   //LARGE
     };
     private static final String[] DRINK_SIZE_NAMES = {
-            "PEQUEÑA", //SMALL
-            "MEDIANA", //MEDIUM
-            "GRANDE"   //LARGE
+            "PEQUEÑA ", //SMALL
+            "MEDIANA ", //MEDIUM
+            "GRANDE "   //LARGE
     };
 
     //Menu option lists (organized by category)
@@ -117,9 +117,7 @@ public class Menu {
             new BigDecimal("3.00")
     };
     // Main sides have a flat $1.50 rate regardless of meal size
-    private static final BigDecimal[] MAIN_SIDE_PRICE = {
-            new BigDecimal("1.50")
-    };
+    private static final BigDecimal MAIN_SIDE_PRICE = new BigDecimal("1.50");
 
     private Menu(){
         /**

@@ -47,7 +47,7 @@ public class UserInterface {
                     showOrderScreen();
                     break;
                 case 0:
-                    System.out.println(YELLOW + "Gracias! Hasta luego." + RESET);
+                    System.out.println(YELLOW + "Se puede cuidar miop!." + RESET);
                     running = false;
                     break;
             }
@@ -58,7 +58,7 @@ public class UserInterface {
     private void printWelcomeBanner() {
         System.out.println();
         System.out.println(RED + BOLD + "==========================================" + RESET);
-        System.out.println(RED + BOLD + "     *  P I C A   P O L L O   C H I N O  *" + RESET);
+        System.out.println(RED + BOLD + "  *  P I C A   P O L L O   C H I N O  *  " + RESET);
         System.out.println(RED + BOLD + "==========================================" + RESET);
         System.out.println(YELLOW + "   Sabor Dominicano & Jugos Naturales     " + RESET);
         System.out.println(CYAN + "                .    ' .                  " + RESET);
@@ -152,7 +152,7 @@ public class UserInterface {
                 }
             }
             order.addLine(item);
-            System.out.println(GREEN + "Platter added to your order." + RESET);
+            System.out.println(GREEN + " Platter added to your order." + RESET);
         }
     }
 
@@ -191,7 +191,7 @@ public class UserInterface {
         chooseToppings(item, "MEATS", Menu.getMeats(), Topping.MEAT);
         chooseToppings(item, "PREMIUM TOPPINGS", Menu.getPremiumToppings(), Topping.PREMIUM);
         chooseToppings(item, "REGULAR TOPPINGS", Menu.getRegularToppings(), Topping.REGULAR);
-        chooseToppings(item, "SAUCES", Menu.getCondiments(), Topping.CONDIMENT);
+        chooseToppings(item, "SAUCES", Menu.getCONDIMENTS(), Topping.CONDIMENT);
     }
 
     // Shows one group of options. Choosing the same one again adds an extra serving.
