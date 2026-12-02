@@ -36,7 +36,7 @@ public class ReceiptManager {
     }
 
     // Puts the shop name, the date and the order summary together as one String
-    private String buildReceiptText(Order order, LocalDateTime now) {
+    public String buildReceiptText(Order order, LocalDateTime now) {
         String date = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 
         String text = "PICA POLLO CHINO\n";
@@ -46,5 +46,10 @@ public class ReceiptManager {
         text = text + "------------------------------\n";
         text = text + "Con Dios de lo mio!\n";
         return text;
+    }
+
+    // Builds the full receipt text so UserInterface can display it on screen
+    public String getReceiptText(Order order) {
+        return buildReceiptText(order, LocalDateTime.now());
     }
 }

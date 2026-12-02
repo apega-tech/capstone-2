@@ -350,6 +350,7 @@ public class UserInterface {
         int choice = input.readInt("Si o que mio?: ", 0, 1); // YES OR WHAT MY FRIEND?
         if (choice == 1) {
             String path = receiptManager.saveReceipt(order);
+            System.out.println("\n" + receiptManager.getReceiptText(order));
             if (path != null) {
                 System.out.println(GREEN + BOLD + "Orden confirmada. Recibo guardado: " + path + RESET); // ORDER CONFIRMED. RECEIPT SAVED
             } else {

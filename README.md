@@ -66,7 +66,7 @@ Date: 2026-12-02 07:01:05
 
 TOTAL: $12.60
 ------------------------------
-Gracias, buen provecho!
+Con Dios de lo mio!
 ```
 
 ## How to run
