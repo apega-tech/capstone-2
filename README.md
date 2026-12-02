@@ -66,7 +66,7 @@ Date: 2026-12-02 07:01:05
 
 TOTAL: $12.60
 ------------------------------
-Con Dios de lo mio!
+Con Dios de lo mío!
 ```
 
 ## How to run
@@ -112,7 +112,7 @@ All classes are in the package `com.pluralsight`.
 
 ## Class Diagram
 
-![Pica Pollo Chino POS - Class Diagram](docs/UML.png)
+![Pica Pollo Chino POS - Class Diagram](UML.png)
 
 ## Git workflow
 
