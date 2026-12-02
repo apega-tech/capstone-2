@@ -9,7 +9,7 @@ Built for the Year Up LTCA Capstone 2 ("The Custom" version) with Java 17, Maven
 ## Features
 
 - Home screen that keeps running until you choose Exit
-- Build a custom platter one at a time: base, size, meats, premium toppings, regular toppings, sauces, and the Extra Crocante / Doble Fritura option
+- Build a custom platter one at a time: base, size, meats, premium toppings, regular toppings, sauces, and the Extra Crocante option
 - Extra servings: choose the same topping again. Meat and premium extras cost less than the first serving
 - Two signature platters (Caja Familiar and Combo Chicharrón) that the customer can customize
 - Drinks in 3 sizes and 5 flavors, and main sides
