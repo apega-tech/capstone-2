@@ -2,26 +2,23 @@ package com.pluralsight;
 import java.util.Scanner;
 
 /**
- * Helper class for reading and validating all console input.
- * Uses only nextLine() to avoid Scanner leftover-newline issues,
- * and loops until the user enters a valid response.
+ * Reads and checks what the user types. Uses only nextLine() to avoid
+ * Scanner leftover-newline problems, and keeps asking until the answer is valid.
  */
 public class ConsoleInput {
 
-    // Scanner reading from standard console input
     private Scanner scanner;
 
-    // Initializes the Scanner when UserInterface starts
-    public ConsoleInput(){
+    public ConsoleInput() {
         this.scanner = new Scanner(System.in);
     }
 
-    // Reads a whole number within [min, max] and repeats until valid
+    // Asks until the user types a whole number from min to max
     public int readInt(String prompt, int min, int max) {
         int number = 0;
         boolean valid = false;
 
-        while(!valid) {
+        while (!valid) {
             System.out.print(prompt);
             String text = scanner.nextLine().trim();
 
@@ -33,18 +30,19 @@ public class ConsoleInput {
                     System.out.println("Please enter a number from " + min + " to " + max + ".");
                 }
             } catch (Exception e) {
-                System.out.println("This is not a number. Please enter a number from " + min + " to " + max + ".");
+                System.out.println("This is not a number. Please enter a number from "
+                        + min + " to " + max + ".");
             }
         }
         return number;
     }
 
-    // Reads a yes/no response ("y", "yes", "n", or "no" in any case)
+    // Asks until the user types y, yes, n or no (any capitals)
     public boolean readYesNo(String prompt) {
         boolean answer = false;
         boolean valid = false;
 
-        while(!valid) {
+        while (!valid) {
             System.out.print(prompt);
             String text = scanner.nextLine().trim().toLowerCase();
 

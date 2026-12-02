@@ -7,7 +7,7 @@ import java.util.ArrayList;
  */
 public class UserInterface {
 
-    // ANSI color constants for the console
+    // ANSI escape codes that change the text color in the console
     public static final String RESET = "\u001B[0m";
     public static final String RED = "\u001B[31m";
     public static final String GREEN = "\u001B[32m";
@@ -35,11 +35,11 @@ public class UserInterface {
         boolean running = true;
         while (running) {
             printWelcomeBanner();
-            System.out.println("  1) New Order");
-            System.out.println("  0) Exit");
+            System.out.println("  1) Nueva Orden"); // NEW ORDER
+            System.out.println("  0) Se Puede Ir"); // EXIT
             System.out.println(RED + "------------------------------------------" + RESET);
 
-            int choice = input.readInt("Choose an option: ", 0, 1);
+            int choice = input.readInt("Elige una opción: ", 0, 1); // CHOOSE AN OPTION
 
             switch (choice) {
                 case 1:
@@ -47,7 +47,7 @@ public class UserInterface {
                     showOrderScreen();
                     break;
                 case 0:
-                    System.out.println(YELLOW + "Se puede cuidar miop!." + RESET);
+                    System.out.println(YELLOW + "Con Dios mio!" + RESET); // BLESS YOU MY FRIEND
                     running = false;
                     break;
             }
@@ -76,13 +76,13 @@ public class UserInterface {
         boolean ordering = true;
         while (ordering) {
             printOrder();
-            System.out.println("1) Add Item");
-            System.out.println("2) Add Drink");
-            System.out.println("3) Add Main Side");
-            System.out.println("4) Checkout");
-            System.out.println("0) Cancel Order");
+            System.out.println("1) Agregar Plato"); // ADD ITEM
+            System.out.println("2) Agregar Bebida"); // ADD DRINK
+            System.out.println("3) Agregar Acompañamiento"); // ADD MAIN SIDE
+            System.out.println("4) Cobrar"); // CHECKOUT
+            System.out.println("0) Cancelar Orden"); // CANCEL ORDER
 
-            int choice = input.readInt("Choose an option: ", 0, 4);
+            int choice = input.readInt("Klk quiere' mio?: ", 0, 4); // WHAT DO YOU WANT MY FRIEND?
 
             switch (choice) {
                 case 1:
@@ -101,7 +101,7 @@ public class UserInterface {
                     break;
                 case 0:
                     order = new Order();
-                    System.out.println(RED + "Order canceled." + RESET);
+                    System.out.println(RED + "Orden cancelada." + RESET); // ORDER CANCELED
                     ordering = false;
                     break;
             }
@@ -111,7 +111,7 @@ public class UserInterface {
     // Shows the current order, newest line last
     private void printOrder() {
         System.out.println(CYAN + BOLD + "\n+----------------------------------------+" + RESET);
-        System.out.println(CYAN + BOLD + "|               YOUR ORDER               |" + RESET);
+        System.out.println(CYAN + BOLD + "|                SU ORDEN                |" + RESET); // YOUR ORDER
         System.out.println(CYAN + BOLD + "+----------------------------------------+" + RESET);
         System.out.println(order.getSummaryText());
         System.out.println(CYAN + "------------------------------------------\n" + RESET);
@@ -120,14 +120,14 @@ public class UserInterface {
     // Add Item screen: build your own or pick a signature platter
     private void addItem() {
         System.out.println(CYAN + BOLD + "\n+----------------------------------------+" + RESET);
-        System.out.println(CYAN + BOLD + "|               ADD ITEM                 |" + RESET);
+        System.out.println(CYAN + BOLD + "|             AGREGAR PLATO              |" + RESET); // ADD ITEM
         System.out.println(CYAN + BOLD + "+----------------------------------------+" + RESET);
-        System.out.println("1) Build your own platter");
-        System.out.println("2) Caja Familiar (signature)");
-        System.out.println("3) Combo Chicharrón (signature)");
-        System.out.println("0) Back");
+        System.out.println("1) Arma Tu Propio Plato"); // BUILD YOUR OWN PLATTER
+        System.out.println("2) Caja Familiar (especial)"); // FAMILY BOX (SIGNATURE)
+        System.out.println("3) Combo Chicharrón (especial)"); // FRIED PORK BELLY COMBO (SIGNATURE)
+        System.out.println("0) Devuélvase"); // BACK
 
-        int choice = input.readInt("Choose an option: ", 0, 3);
+        int choice = input.readInt("Klk quiere' mio?: ", 0, 3); // WHAT DO YOU WANT MY FRIEND?
         Item item = null;
 
         switch (choice) {
@@ -147,51 +147,51 @@ public class UserInterface {
         if (item != null) {
             if (choice != 1) {
                 System.out.println("\n" + item.getDescription());
-                if (input.readYesNo("Customize this platter? (y/n): ")) {
+                if (input.readYesNo("¿Le metemo' mano a este plato? (y/n): ")) { // CUSTOMIZE THIS PLATTER?
                     customizeItem(item);
                 }
             }
             order.addLine(item);
-            System.out.println(GREEN + " Platter added to your order." + RESET);
+            System.out.println(GREEN + "¡Ya ta'! Plato en la orden." + RESET); // PLATTER ADDED TO YOUR ORDER
         }
     }
 
     // Walks the customer through base, size, toppings and Extra Crocante
     private Item buildItem() {
         System.out.println(YELLOW + BOLD + "\n+----------------------------------------+" + RESET);
-        System.out.println(YELLOW + BOLD + "|       ARMA TU PLATO / BUILD PLATTER    |" + RESET);
+        System.out.println(YELLOW + BOLD + "|            ARMA TU PLATO               |" + RESET);
         System.out.println(YELLOW + "|            .--.                        |" + RESET);
         System.out.println(YELLOW + "|           (    )===O                   |" + RESET);
         System.out.println(YELLOW + "|            '--'                        |" + RESET);
         System.out.println(YELLOW + BOLD + "+----------------------------------------+" + RESET);
 
         String[] bases = Menu.getBases();
-        System.out.println("Choose your base:");
+        System.out.println("¿Con qué base arrancamo'?"); // CHOOSE YOUR BASE
         for (int i = 0; i < bases.length; i++) {
             System.out.println((i + 1) + ") " + bases[i]);
         }
         int baseChoice = input.readInt("Base: ", 1, bases.length);
 
-        System.out.println("\nChoose your size:");
+        System.out.println("\n¿De qué tamaño lo quiere'?:"); // CHOOSE YOUR SIZE
         for (int size = 1; size <= 3; size++) {
             System.out.println(size + ") " + Menu.getItemSizeNames(size) + " - " + GREEN + Menu.formatMoney(Menu.getBasePrice(size)) + RESET);
         }
-        int size = input.readInt("Size: ", 1, 3);
+        int size = input.readInt("Tamaño: ", 1, 3); // SIZE
 
         Item item = new Item(bases[baseChoice - 1], size);
         chooseAllToppings(item);
 
-        boolean crocante = input.readYesNo("\nExtra Crocante / Doble Fritura? (y/n): ");
+        boolean crocante = input.readYesNo("\n¿Lo quiere' bien crocante? (y/n): "); // EXTRA CRISPY?
         item.setExtraCrocante(crocante);
         return item;
     }
 
     // Goes through the four topping groups one after another
     private void chooseAllToppings(Item item) {
-        chooseToppings(item, "MEATS", Menu.getMeats(), Topping.MEAT);
-        chooseToppings(item, "PREMIUM TOPPINGS", Menu.getPremiumToppings(), Topping.PREMIUM);
-        chooseToppings(item, "REGULAR TOPPINGS", Menu.getRegularToppings(), Topping.REGULAR);
-        chooseToppings(item, "SAUCES", Menu.getCONDIMENTS(), Topping.CONDIMENT);
+        chooseToppings(item, "LAS CARNES", Menu.getMeats(), Topping.MEAT); // MEATS
+        chooseToppings(item, "AGREGADOS PREMIUM", Menu.getPremiumToppings(), Topping.PREMIUM); // PREMIUM TOPPINGS
+        chooseToppings(item, "AGREGADOS REGULARES", Menu.getRegularToppings(), Topping.REGULAR); // REGULAR TOPPINGS
+        chooseToppings(item, "LAS SALSAS", Menu.getCondiments(), Topping.CONDIMENT); // SAUCES
     }
 
     // Shows one group of options. Choosing the same one again adds an extra serving.
@@ -200,29 +200,29 @@ public class UserInterface {
         while (!done) {
             System.out.println(CYAN + BOLD + "\n--- " + title + " ---" + RESET);
             if (category.equals(Topping.MEAT)) {
-                System.out.println(YELLOW + "  First serving: " + Menu.formatMoney(Menu.getMeatPrice(item.getSize()))
-                        + " | Extra serving: " + Menu.formatMoney(Menu.getExtraMeatPrice(item.getSize())) + RESET);
+                System.out.println(YELLOW + "  Primera porción: " + Menu.formatMoney(Menu.getMeatPrice(item.getSize()))
+                        + " | Porción extra: " + Menu.formatMoney(Menu.getExtraMeatPrice(item.getSize())) + RESET); // FIRST SERVING | EXTRA SERVING
             } else if (category.equals(Topping.PREMIUM)) {
-                System.out.println(YELLOW + "  First serving: " + Menu.formatMoney(Menu.getPremiumPrice(item.getSize()))
-                        + " | Extra serving: " + Menu.formatMoney(Menu.getExtraPremiumPrice(item.getSize())) + RESET);
+                System.out.println(YELLOW + "  Primera porción: " + Menu.formatMoney(Menu.getPremiumPrice(item.getSize()))
+                        + " | Porción extra: " + Menu.formatMoney(Menu.getExtraPremiumPrice(item.getSize())) + RESET); // FIRST SERVING | EXTRA SERVING
             } else {
-                System.out.println(GREEN + "  Included - choose as many as you like" + RESET);
+                System.out.println(GREEN + "  Es gratis mio - pide to' lo que te dé la gana" + RESET); // INCLUDED - CHOOSE AS MANY AS YOU LIKE
             }
 
             for (int i = 0; i < options.length; i++) {
                 System.out.println("  " + (i + 1) + ") " + options[i]);
             }
-            System.out.println("  0) Done with " + title.toLowerCase());
+            System.out.println("  0) Ya tamos listo con " + title.toLowerCase()); // DONE WITH
 
-            int choice = input.readInt("Choose (0 when done): ", 0, options.length);
+            int choice = input.readInt("Dime a ver (0 pa' seguir): ", 0, options.length); // CHOOSE (0 WHEN DONE)
             if (choice == 0) {
                 done = true;
             } else {
                 String name = options[choice - 1];
                 if (item.hasTopping(name)) {
-                    System.out.println(GREEN + "  -> Added extra " + name + RESET);
+                    System.out.println(GREEN + "  -> Se agregó extra " + name + RESET); // ADDED EXTRA
                 } else {
-                    System.out.println(GREEN + "  -> Added " + name + RESET);
+                    System.out.println(GREEN + "  -> Se agregó " + name + RESET); // ADDED
                 }
                 item.addTopping(new Topping(name, category));
             }
@@ -234,12 +234,12 @@ public class UserInterface {
         boolean done = false;
         while (!done) {
             System.out.println("\n" + item.getDescription());
-            System.out.println("Price: " + GREEN + Menu.formatMoney(item.getPrice()) + RESET);
-            System.out.println("1) Add toppings");
-            System.out.println("2) Remove a topping");
-            System.out.println("0) Done");
+            System.out.println("Son: " + GREEN + Menu.formatMoney(item.getPrice()) + RESET); // PRICE
+            System.out.println("1) Echarle más vaina"); // ADD TOPPINGS
+            System.out.println("2) Sacarle algo"); // REMOVE A TOPPING
+            System.out.println("0) Ya ta' bien así"); // DONE
 
-            int choice = input.readInt("Choose an option: ", 0, 2);
+            int choice = input.readInt("Klk quiere' mio?: ", 0, 2); // WHAT DO YOU WANT MY FRIEND?
             switch (choice) {
                 case 1:
                     chooseAllToppings(item);
@@ -258,17 +258,17 @@ public class UserInterface {
     private void removeTopping(Item item) {
         ArrayList<Topping> toppings = item.getToppings();
         if (toppings.size() == 0) {
-            System.out.println(YELLOW + "This platter has no toppings to remove." + RESET);
+            System.out.println(YELLOW + "Este plato no tiene na' pa' quitarle." + RESET); // THIS PLATTER HAS NO TOPPINGS TO REMOVE
             return;
         }
         for (int i = 0; i < toppings.size(); i++) {
             System.out.println((i + 1) + ") " + toppings.get(i).getName());
         }
-        int choice = input.readInt("Remove which one? (0 to go back): ", 0, toppings.size());
+        int choice = input.readInt("¿Cuál le sacamo'? (0 pa' volver): ", 0, toppings.size()); // REMOVE WHICH ONE? (0 TO GO BACK)
         if (choice != 0) {
             String name = toppings.get(choice - 1).getName();
             item.removeTopping(name);
-            System.out.println(RED + "Removed one " + name + RESET);
+            System.out.println(RED + "Le sacamo' uno de " + name + RESET); // REMOVED ONE
         }
     }
 
@@ -299,65 +299,65 @@ public class UserInterface {
     // Add Drink screen: size first, then flavor
     private void addDrink() {
         System.out.println(CYAN + BOLD + "\n+----------------------------------------+" + RESET);
-        System.out.println(CYAN + BOLD + "|               ADD DRINK                |" + RESET);
+        System.out.println(CYAN + BOLD + "|             AGREGAR BEBIDA             |" + RESET); // ADD DRINK
         System.out.println(CYAN + BOLD + "+----------------------------------------+" + RESET);
-        System.out.println("Choose your size:");
+        System.out.println("¿De qué tamaño la quiere'?:"); // CHOOSE YOUR SIZE
         for (int size = 1; size <= 3; size++) {
             System.out.println(size + ") " + Menu.getDrinkSizeNames(size) + " - " + GREEN + Menu.formatMoney(Menu.getDrinkPrice(size)) + RESET);
         }
-        int size = input.readInt("Size: ", 1, 3);
+        int size = input.readInt("Tamaño: ", 1, 3); // SIZE
 
         String[] flavors = Menu.getDrinkFlavors();
-        System.out.println("\nChoose your flavor:");
+        System.out.println("\n¿De qué sabor la quiere'?:"); // CHOOSE YOUR FLAVOR
         for (int i = 0; i < flavors.length; i++) {
             System.out.println((i + 1) + ") " + flavors[i]);
         }
-        int flavorChoice = input.readInt("Flavor: ", 1, flavors.length);
+        int flavorChoice = input.readInt("Sabor: ", 1, flavors.length); // FLAVOR
 
         order.addLine(new Drink(flavors[flavorChoice - 1], size));
-        System.out.println(GREEN + "Drink added to your order." + RESET);
+        System.out.println(GREEN + "Pa' que no te añugues mio." + RESET); // DRINK ADDED TO YOUR ORDER
     }
 
     // Add Main Side screen
     private void addMainSide() {
         System.out.println(CYAN + BOLD + "\n+----------------------------------------+" + RESET);
-        System.out.println(CYAN + BOLD + "|        ADD MAIN SIDE (" + Menu.formatMoney(Menu.getMainSidePrice()) + " each)       |" + RESET);
+        System.out.println(CYAN + BOLD + "|      METELE SU ACOMPAÑAMIENTO (" + Menu.formatMoney(Menu.getMainSidePrice()) + ")   |" + RESET); // ADD MAIN SIDE (EACH)
         System.out.println(CYAN + BOLD + "+----------------------------------------+" + RESET);
         String[] sides = Menu.getMainSides();
         for (int i = 0; i < sides.length; i++) {
             System.out.println((i + 1) + ") " + sides[i]);
         }
-        int choice = input.readInt("Main side: ", 1, sides.length);
+        int choice = input.readInt("Acompañamiento: ", 1, sides.length); // MAIN SIDE
 
         order.addLine(new MainSide(sides[choice - 1]));
-        System.out.println(GREEN + "Main side added to your order." + RESET);
+        System.out.println(GREEN + "¡Ya ta'! Acompañamiento agregado." + RESET); // MAIN SIDE ADDED TO YOUR ORDER
     }
 
     // Checkout screen
     private boolean checkout() {
         if (!order.canCheckout()) {
-            System.out.println(RED + "\nYour order needs at least one platter, drink or main side before checkout." + RESET);
+            System.out.println(RED + "\n¡Wey mio! Cómprame algo antes de pagar." + RESET); // HEY MY FRIEND! BUY SOMETHING BEFORE CHECKOUT
             return false;
         }
         System.out.println(RED + BOLD + "\n==========================================" + RESET);
-        System.out.println(RED + BOLD + "                 CHECKOUT                 " + RESET);
+        System.out.println(RED + BOLD + "                  COBRAR                  " + RESET); // CHECKOUT
         System.out.println(RED + BOLD + "==========================================" + RESET);
         System.out.println(order.getSummaryText());
         System.out.println(RED + BOLD + "==========================================" + RESET);
-        System.out.println("1) Confirm order");
-        System.out.println("0) Cancel order");
+        System.out.println("1) Dale, confirma la orden"); // CONFIRM ORDER
+        System.out.println("0) Cancelar orden"); // CANCEL ORDER
 
-        int choice = input.readInt("Choose an option: ", 0, 1);
+        int choice = input.readInt("Si o que mio?: ", 0, 1); // YES OR WHAT MY FRIEND?
         if (choice == 1) {
             String path = receiptManager.saveReceipt(order);
             if (path != null) {
-                System.out.println(GREEN + BOLD + "Order confirmed. Receipt saved: " + path + RESET);
+                System.out.println(GREEN + BOLD + "Orden confirmada. Recibo guardado: " + path + RESET); // ORDER CONFIRMED. RECEIPT SAVED
             } else {
-                System.out.println(RED + "Order confirmed, but the receipt file could not be saved." + RESET);
+                System.out.println(RED + "Orden confirmada, pero no se pudo guardar el recibo." + RESET); // ORDER CONFIRMED, BUT THE RECEIPT FILE COULD NOT BE SAVED
             }
-            System.out.println(YELLOW + BOLD + "Gracias por su compra!" + RESET);
+            System.out.println(YELLOW + BOLD + "¡Gracias de lo mio, buen provecho!" + RESET); // THANK YOU FOR YOUR PURCHASE!
         } else {
-            System.out.println(RED + "Order canceled." + RESET);
+            System.out.println(RED + "Orden cancelada." + RESET); // ORDER CANCELED
         }
         order = new Order();
         return true;
