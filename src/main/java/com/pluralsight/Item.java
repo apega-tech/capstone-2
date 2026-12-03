@@ -135,13 +135,13 @@ public class Item implements Valuable {
 
     @Override
     public String getDescription() {
-        String text = Menu.getItemSizeNames(size) + " Platter - " + base;
-        text = text + describeCategory("Meats", Topping.MEAT);
+        String text = " Plato " + Menu.getItemSizeNames(size) + " - " + base;
+        text = text + describeCategory("Carne", Topping.MEAT);
         text = text + describeCategory("Premium", Topping.PREMIUM);
-        text = text + describeCategory("Toppings", Topping.REGULAR);
-        text = text + describeCategory("Sauces", Topping.CONDIMENT);
+        text = text + describeCategory("Acompañamiento", Topping.REGULAR);
+        text = text + describeCategory("Salsa", Topping.CONDIMENT);
         if (extraCrocante) {
-            text = text + "\n   Extra Crocante / Doble Fritura";
+            text = text + "\n   Extra Crocante"; // EXTRA CRISPY
         }
         return text;
     }

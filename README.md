@@ -15,7 +15,7 @@ Built for the Year Up LTCA Capstone 2 ("The Custom" version) with Java 17, Maven
 - Drinks in 3 sizes and 5 flavors, and main sides
 - Order rule: an order can have zero platters, but then it needs at least one drink or main side. An empty order cannot check out
 - Checkout screen shows every line and the total. Confirm saves a receipt and goes Home. Cancel deletes the order and goes Home
-- Receipts are saved in the `receipts/` folder (created automatically) as `yyyyMMdd-HHmmss.txt`. Canceled orders make no receipt
+- Receipts are saved in the `src/main/resources/receipts` folder (created automatically) as `yyyyMMdd-HHmmss.txt`. Canceled orders make no receipt
 - Bad input never crashes the program. It explains the problem and asks again
 - Colored text and a welcome banner in the console (best viewed in the IntelliJ Run window)
 

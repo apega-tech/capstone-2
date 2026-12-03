@@ -58,9 +58,9 @@ public class UserInterface {
     private void printWelcomeBanner() {
         System.out.println();
         System.out.println(RED + BOLD + "==========================================" + RESET);
-        System.out.println(RED + BOLD + "  *  P I C A   P O L L O   C H I N O  *  " + RESET);
+        System.out.println(RED + BOLD + "  *  P I C A   P O L L O   C H I N O  *  " + RESET); // DOMINICAN-CHINESE FRIED CHICKEN
         System.out.println(RED + BOLD + "==========================================" + RESET);
-        System.out.println(YELLOW + "   Sabor Dominicano & Jugos Naturales     " + RESET);
+        System.out.println(YELLOW + "   Sabor Dominicano & Jugos Naturales     " + RESET); // DOMINICAN FLAVOR & NATURAL JUICES
         System.out.println(CYAN + "                .    ' .                  " + RESET);
         System.out.println(CYAN + "               '  .    .                  " + RESET);
         System.out.println(YELLOW + "               \\~~~/  ' .                 " + RESET);
@@ -189,8 +189,8 @@ public class UserInterface {
     // Goes through the four topping groups one after another
     private void chooseAllToppings(Item item) {
         chooseToppings(item, "LAS CARNES", Menu.getMeats(), Topping.MEAT); // MEATS
-        chooseToppings(item, "AGREGADOS PREMIUM", Menu.getPremiumToppings(), Topping.PREMIUM); // PREMIUM TOPPINGS
-        chooseToppings(item, "AGREGADOS REGULARES", Menu.getRegularToppings(), Topping.REGULAR); // REGULAR TOPPINGS
+        chooseToppings(item, "CARNES PREMIUM", Menu.getPremiumToppings(), Topping.PREMIUM); // PREMIUM TOPPINGS
+        chooseToppings(item, "EL ACOMPAÑAMIENTO", Menu.getRegularToppings(), Topping.REGULAR); // REGULAR TOPPINGS/MAIN SIDE
         chooseToppings(item, "LAS SALSAS", Menu.getCondiments(), Topping.CONDIMENT); // SAUCES
     }
 
@@ -214,7 +214,7 @@ public class UserInterface {
             }
             System.out.println("  0) Ya tamos listo con " + title.toLowerCase()); // DONE WITH
 
-            int choice = input.readInt("Dime a ver (0 pa' seguir): ", 0, options.length); // CHOOSE (0 WHEN DONE)
+            int choice = input.readInt("Dime a ver: ", 0, options.length); // CHOOSE
             if (choice == 0) {
                 done = true;
             } else {
@@ -268,7 +268,7 @@ public class UserInterface {
         if (choice != 0) {
             String name = toppings.get(choice - 1).getName();
             item.removeTopping(name);
-            System.out.println(RED + "Le sacamo' uno de " + name + RESET); // REMOVED ONE
+            System.out.println(RED + "Le sacamo' uno de " + name + RESET); // REMOVED ONE OF
         }
     }
 
@@ -315,7 +315,7 @@ public class UserInterface {
         int flavorChoice = input.readInt("Sabor: ", 1, flavors.length); // FLAVOR
 
         order.addLine(new Drink(flavors[flavorChoice - 1], size));
-        System.out.println(GREEN + "Pa' que no te añugues mio." + RESET); // DRINK ADDED TO YOUR ORDER
+        System.out.println(GREEN + "Pa' que no te añugues mio." + RESET); // SO YOU DON'T CHOKE MY FRIEND.
     }
 
     // Add Main Side screen
