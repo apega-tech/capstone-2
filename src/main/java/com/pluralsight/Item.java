@@ -135,7 +135,7 @@ public class Item implements Valuable {
 
     @Override
     public String getDescription() {
-        String text = " Plato " + Menu.getItemSizeNames(size) + " - " + base;
+        String text = "Plato " + Menu.getItemSizeNames(size) + " - " + base;
         text = text + describeCategory("Carne", Topping.MEAT);
         text = text + describeCategory("Premium", Topping.PREMIUM);
         text = text + describeCategory("Acompañamiento", Topping.REGULAR);

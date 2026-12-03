@@ -61,13 +61,13 @@ public class Order {
     // Numbered lines with prices, then the total. Used on the screen and on the receipt.
     public String getSummaryText() {
         if (lines.size() == 0) {
-            return "(no items yet)";
+            return "(No hay nada agregado)"; // NO ITEM YET
         }
         String text = "";
         for (int i = 0; i < lines.size(); i++) {
             Valuable line = lines.get(i);
             text = text + (i + 1) + ") " + line.getDescription() + "\n";
-            text = text + "   Price: " + Menu.formatMoney(line.getPrice()) + "\n";
+            text = text + "   Precio: " + Menu.formatMoney(line.getPrice()) + "\n";
         }
         text = text + "\nTOTAL: " + Menu.formatMoney(getTotal());
         return text;

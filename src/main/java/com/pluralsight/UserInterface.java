@@ -114,7 +114,7 @@ public class UserInterface {
         System.out.println(CYAN + BOLD + "|                SU ORDEN                |" + RESET); // YOUR ORDER
         System.out.println(CYAN + BOLD + "+----------------------------------------+" + RESET);
         System.out.println(order.getSummaryText());
-        System.out.println(CYAN + "------------------------------------------\n" + RESET);
+        System.out.print(CYAN + "------------------------------------------\n" + RESET);
     }
 
     // Add Item screen: build your own or pick a signature platter
@@ -274,6 +274,10 @@ public class UserInterface {
 
     // Signature platter 1
     private Item createCajaFamiliar() {
+        System.out.println(YELLOW + BOLD + "\n+----------------------------------------+" + RESET);
+        System.out.println(YELLOW + BOLD + "|            CAJA FAMILIAR               |" + RESET);
+        System.out.print(YELLOW + BOLD + "+----------------------------------------+" + RESET);
+
         Item item = new Item("Yuca Frita", 3);
         item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
         item.addTopping(new Topping("Alitas de Pollo", Topping.MEAT));
@@ -286,6 +290,10 @@ public class UserInterface {
 
     // Signature platter 2
     private Item createComboChicharron() {
+        System.out.println(YELLOW + BOLD + "\n+----------------------------------------+" + RESET);
+        System.out.println(YELLOW + BOLD + "|           COMBO CHICHARRÓN             |" + RESET);
+        System.out.print(YELLOW + BOLD + "+----------------------------------------+" + RESET);
+
         Item item = new Item("Tostones", 2);
         item.addTopping(new Topping("Chicharrón de Pollo", Topping.MEAT));
         item.addTopping(new Topping("Chicharrón de Cerdo", Topping.MEAT));
@@ -321,7 +329,7 @@ public class UserInterface {
     // Add Main Side screen
     private void addMainSide() {
         System.out.println(CYAN + BOLD + "\n+----------------------------------------+" + RESET);
-        System.out.println(CYAN + BOLD + "|      METELE SU ACOMPAÑAMIENTO (" + Menu.formatMoney(Menu.getMainSidePrice()) + ")   |" + RESET); // ADD MAIN SIDE (EACH)
+        System.out.println(CYAN + BOLD + "|     METELE SU ACOMPAÑAMIENTO (" + Menu.formatMoney(Menu.getMainSidePrice()) + ")    |" + RESET); // ADD MAIN SIDE (EACH)
         System.out.println(CYAN + BOLD + "+----------------------------------------+" + RESET);
         String[] sides = Menu.getMainSides();
         for (int i = 0; i < sides.length; i++) {

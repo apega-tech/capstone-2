@@ -30,6 +30,6 @@ public class Drink implements Valuable {
 
     @Override
     public String getDescription() {
-        return Menu.getDrinkSizeNames(size) + " Drink - " + flavor;
+        return Menu.getDrinkSizeNames(size) + " Bebida - " + flavor;
     }
 }

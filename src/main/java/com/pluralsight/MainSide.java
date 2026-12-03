@@ -24,6 +24,6 @@ public class MainSide implements Valuable {
 
     @Override
     public String getDescription() {
-        return "Main Side - " + type;
+        return "Acompañamiento - " + type;
     }
 }

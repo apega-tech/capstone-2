@@ -27,11 +27,11 @@ public class ConsoleInput {
                 if (number >= min && number <= max) {
                     valid = true;
                 } else {
-                    System.out.println("Please enter a number from " + min + " to " + max + ".");
+                    System.out.println("Elige un numero de " + min + " - " + max + "."); // CHOOSE A NUMBER FROM -
                 }
             } catch (Exception e) {
-                System.out.println("This is not a number. Please enter a number from "
-                        + min + " to " + max + ".");
+                System.out.println("Este no es un numero. Por favor elige de " // THIS IS NOT A NUMBER. PLEASE CHOOSE FROM -
+                        + min + " - " + max + ".");
             }
         }
         return number;
@@ -53,7 +53,7 @@ public class ConsoleInput {
                 answer = false;
                 valid = true;
             } else {
-                System.out.println("Please type y or n.");
+                System.out.println("Eliga s/n: ");
             }
         }
         return answer;
