@@ -12,6 +12,10 @@ import java.time.format.DateTimeFormatter;
  */
 public class ReceiptManager {
 
+    public static final String RESET = "\u001B[0m";
+    public static final String CYAN = "\u001B[36m";
+    public static final String BOLD = "\u001B[1m";
+
     // Returns the path of the saved file, or null if the file could not be written
     public String saveReceipt(Order order) {
         // File.mkdir creates the receipts folder the first time it is needed
@@ -39,12 +43,17 @@ public class ReceiptManager {
     public String buildReceiptText(Order order, LocalDateTime now) {
         String date = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 
-        String text = "PICA POLLO CHINO\n";
-        text = text + "Date: " + date + "\n";
-        text = text + "------------------------------\n";
-        text = text + order.getSummaryText() + "\n";
-        text = text + "------------------------------\n";
-        text = text + "Con Dios de lo mio!\n";
+        String text = CYAN + BOLD + "==========================================\n" + RESET;
+        text = text + BOLD + " *  P I C A   P O L L O   C H I N O  *\n";
+        text = text + "   Sabor Dominicano & Jugos Naturales   \n";
+        text = text + CYAN + BOLD + "==========================================\n" + RESET;
+        text = text + "Fecha y Hora : " + date + "\n"; // DATE AND TIME
+        text = text + CYAN + BOLD + "------------------------------------------\n" + RESET;
+        text = text + BOLD + "DETALLE DE LA ORDEN:\n\n" + RESET; // DETAILS OF THE ORDER
+        text = text + order.getSummaryText().trim() + "\n";
+        text = text + CYAN + BOLD + "------------------------------------------\n" + RESET;
+        text = text + BOLD + "           Con Dios de lo mio!            \n" + RESET; //BLESS YOU MY FRIEND
+        text = text + CYAN + BOLD + "==========================================\n" + RESET;
         return text;
     }
 

@@ -329,7 +329,7 @@ public class UserInterface {
     // Add Main Side screen
     private void addMainSide() {
         System.out.println(CYAN + BOLD + "\n+----------------------------------------+" + RESET);
-        System.out.println(CYAN + BOLD + "|     METELE SU ACOMPAÑAMIENTO (" + Menu.formatMoney(Menu.getMainSidePrice()) + ")    |" + RESET); // ADD MAIN SIDE (EACH)
+        System.out.println(CYAN + BOLD + "|   METELE SU ACOMPAÑAMIENTO (" + Menu.formatMoney(Menu.getMainSidePrice()) + ")    |" + RESET); // ADD MAIN SIDE (EACH)
         System.out.println(CYAN + BOLD + "+----------------------------------------+" + RESET);
         String[] sides = Menu.getMainSides();
         for (int i = 0; i < sides.length; i++) {
