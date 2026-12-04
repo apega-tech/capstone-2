@@ -1,3 +1,4 @@
+<img width="1600" height="694" alt="PICA POLLO CHINO UML DIAGRAM" src="https://github.com/user-attachments/assets/1b5b82b3-8f60-47c3-9559-9ad9569e3f62" />
 # Pica Pollo Chino POS
 
 A Java console point-of-sale (POS) application for **Pica Pollo Chino**, a Dominican pica pollo and fritura shop.
@@ -122,7 +123,7 @@ All classes are in the package `com.pluralsight`.
 
 ## Class Diagram
 
-![Pica Pollo Chino POS - Class Diagram](docs/UML.jpeg)
+![Pica Pollo Chino POS - Class Diagram](path/to/UML.jpeg)
 
 ## Git workflow
 
