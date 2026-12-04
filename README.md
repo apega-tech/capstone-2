@@ -122,7 +122,7 @@ All classes are in the package `com.pluralsight`.
 
 ## Class Diagram
 
-![Pica Pollo Chino POS - Class Diagram](docs/UML.png)
+![Pica Pollo Chino POS - Class Diagram](docs/UML.jpeg)
 
 ## Git workflow
 
