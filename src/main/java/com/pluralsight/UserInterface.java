@@ -180,6 +180,7 @@ public class UserInterface {
 
         Item item = new Item(bases[baseChoice - 1], size);
         chooseAllToppings(item);
+        customizeItem(item); // Review screen: add more, remove a topping, or finish
 
         boolean crocante = input.readYesNo("\n¿Lo quiere' bien crocante? (s/n): "); // YOU WANT IT EXTRA CRISPY? (Y/N)
         item.setExtraCrocante(crocante);
