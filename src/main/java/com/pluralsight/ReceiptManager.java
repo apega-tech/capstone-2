@@ -1,9 +1,12 @@
 package com.pluralsight;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+
+import static java.awt.Color.cyan;
 
 /**
  * Saves a confirmed order as a text file in the receipts folder.
@@ -19,11 +22,11 @@ public class ReceiptManager {
     public String saveReceipt(Order order) {
         LocalDateTime now = LocalDateTime.now();
         String fileName = now.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".txt";
-        String path = "receipts/" + fileName;
+        String path = "src/main/resources/receipts/" + fileName;
 
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter(path));
-            writer.write(buildReceiptText(order, now, false)); // False = no colors in the file
+            writer.write(buildReceiptText(order, now));
             writer.close();
             return path;
         } catch (IOException e) {
@@ -33,33 +36,25 @@ public class ReceiptManager {
     }
 
     // Puts the shop name, the date and the order summary together as one String
-    public String buildReceiptText(Order order, LocalDateTime now, boolean useColors) {
-        String cyan = "";
-        String bold = "";
-        String reset = "";
-        if (useColors) {
-            cyan = CYAN;
-            bold = BOLD;
-            reset = RESET;
-        }
+    public String buildReceiptText(Order order, LocalDateTime now) {
         String date = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 
-        String text = cyan + bold + "==========================================\n" + reset;
-        text = text + bold + " *  P I C A   P O L L O   C H I N O  *\n";
+        String text = CYAN + BOLD + "==========================================\n" + RESET;
+        text = text + BOLD + " *  P I C A   P O L L O   C H I N O  *\n";
         text = text + "   Sabor Dominicano & Jugos Naturales   \n";
-        text = text + cyan + bold + "==========================================\n" + reset;
+        text = text + CYAN + BOLD + "==========================================\n" + RESET;
         text = text + "Fecha y Hora : " + date + "\n"; // DATE AND TIME
-        text = text + cyan+ bold + "------------------------------------------\n" + reset;
-        text = text + bold + "DETALLE DE LA ORDEN:\n\n" + reset; // DETAILS OF THE ORDER
+        text = text + CYAN+ BOLD + "------------------------------------------\n" + RESET;
+        text = text + BOLD + "DETALLE DE LA ORDEN:\n\n" + RESET; // DETAILS OF THE ORDER
         text = text + order.getSummaryText().trim() + "\n";
-        text = text + cyan + bold + "------------------------------------------\n" + reset;
-        text = text + bold + "           Con Dios de lo mio!            \n" + reset; //BLESS YOU MY FRIEND
-        text = text + cyan + bold + "==========================================\n" + reset;
+        text = text + CYAN + BOLD + "------------------------------------------\n" + RESET;
+        text = text + BOLD + "           Con Dios de lo mio!            \n" + RESET; //BLESS YOU MY FRIEND
+        text = text + CYAN + BOLD + "==========================================\n" + RESET;
         return text;
     }
 
     // Builds the full receipt text so UserInterface can display it on screen
     public String getReceiptText(Order order) {
-        return buildReceiptText(order, LocalDateTime.now(), true); // True = colors on screen
+        return buildReceiptText(order, LocalDateTime.now());
     }
 }

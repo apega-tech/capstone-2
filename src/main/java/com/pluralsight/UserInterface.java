@@ -170,13 +170,21 @@ public class UserInterface {
         for (int i = 0; i < bases.length; i++) {
             System.out.println((i + 1) + ") " + bases[i]);
         }
-        int baseChoice = input.readInt("Base: ", 1, bases.length);
+        System.out.println("0) Cancelar Plato"); // CANCEL PLATTER
+        int baseChoice = input.readInt("Base: ", 0, bases.length);
+        if (baseChoice == 0) {
+            return null; // additem sees null and goes back to the order screen
+        }
 
         System.out.println("\n¿De qué tamaño lo quiere'?:"); // CHOOSE YOUR SIZE
         for (int size = 1; size <= 3; size++) {
             System.out.println(size + ") " + Menu.getItemSizeNames(size) + " - " + GREEN + Menu.formatMoney(Menu.getBasePrice(size)) + RESET);
         }
-        int size = input.readInt("Tamaño: ", 1, 3); // SIZE
+        System.out.println("0) Cancelar Plato"); // CANCEL PLATTER
+        int size = input.readInt("Tamaño: ", 0, 3); // SIZE
+        if (size == 0) {
+            return null;
+        }
 
         Item item = new Item(bases[baseChoice - 1], size);
         chooseAllToppings(item);

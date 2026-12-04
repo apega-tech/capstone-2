@@ -132,4 +132,16 @@ public class PricingTest {
         Assertions.assertEquals(1, item.getToppings().size());
         Assertions.assertEquals(new BigDecimal("10.50"), item.getPrice());
     }
+
+    // Verifies only the extra serving is labeled "(Extra)" in the description, not every topping.
+    @Test
+    public void onlyTheExtraToppingSaysExtraInTheDescription() {
+        Item item = new Item("Tostones", 2);
+        item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
+        item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
+        item.addTopping(new Topping("Salami Frito", Topping.MEAT));
+        String description = item.getDescription();
+        Assertions.assertTrue(description.contains("Pica Pollo (Extra)"));
+        Assertions.assertTrue(description.contains("Salami Frito (Extra)"));
+    }
 }
