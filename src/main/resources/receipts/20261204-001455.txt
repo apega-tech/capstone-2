@@ -1,0 +1,24 @@
+[36m[1m==========================================
+[0m[1m *  P I C A   P O L L O   C H I N O  *
+   Sabor Dominicano & Jugos Naturales   
+[36m[1m==========================================
+[0mFecha y Hora : 2026-12-04 00:14:55
+[36m[1m------------------------------------------
+[0m[1mDETALLE DE LA ORDEN:
+
+[0m1) Plato MEDIANA - Tostones
+   Carne: Alitas de Pollo (Extra)
+   Acompañamiento: Guineo, Pastelito de Pollo
+   Salsa: Chimichurri
+   Extra Crocante
+   Precio: $10.50
+2) GRANDE Bebida - Jugo de Chinola
+   Precio: $3.00
+3) Acompañamiento - Chofán
+   Precio: $1.50
+
+TOTAL: $15.00
+[36m[1m------------------------------------------
+[0m[1m           Con Dios de lo mio!            
+[0m[36m[1m==========================================
+[0m
