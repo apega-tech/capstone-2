@@ -140,7 +140,7 @@ public class Item implements Valuable {
                     line = line + ", ";
                 }
                 line = line + topping.getName();
-                if (!line.equals("")) {
+                if (topping.isExtra()) {
                     line = line + " (Extra)";
                 }
             }
