@@ -10,12 +10,13 @@ Built for the Year Up LTCA Capstone 2 ("The Custom" version) with Java 17, Maven
 
 - Home screen that keeps running until you choose Exit
 - Build a custom platter one at a time: base, size, meats, premium toppings, regular toppings, sauces, and the Extra Crocante option
-- Extra servings: choose the same topping again. Meat and premium extras cost less than the first serving
+- One extra serving per meat or premium topping: choose the same meat or premium topping a second time, and it becomes "(Extra)". Extras cost less than the first seving. A third request is ignored
+- Regular toppings and sauces are free and can be only added once
 - Two signature platters (Caja Familiar and Combo Chicharrón) that the customer can customize
 - Drinks in 3 sizes and 5 flavors, and main sides
 - Order rule: an order can have zero platters, but then it needs at least one drink or main side. An empty order cannot check out
 - Checkout screen shows every line and the total. Confirm saves a receipt and goes Home. Cancel deletes the order and goes Home
-- Receipts are saved in the `src/main/resources/receipts` folder (created automatically) as `yyyyMMdd-HHmmss.txt`. Canceled orders make no receipt
+- Receipts are saved in the `src/main/resources/receipts` folder as `yyyyMMdd-HHmmss.txt`. Canceled orders make no receipt
 - Bad input never crashes the program. It explains the problem and asks again
 - Colored text and a welcome banner in the console (best viewed in the IntelliJ Run window)
 
@@ -56,17 +57,23 @@ Example: Mediana + Tostones + Alitas de Pollo x2 + Queso Frito x2 = 7.50 + 2.00 
 ## Example receipt
 
 ```
-PICA POLLO CHINO
-Date: 2026-12-02 07:01:05
-------------------------------
-1) MEDIANA Platter - Tostones
-   Meats: Alitas de Pollo, Extra Alitas de Pollo
-   Premium: Queso Frito, Extra Queso Frito
-   Price: $12.60
+==========================================
+ *  P I C A   P O L L O   C H I N O  *
+   Sabor Dominicano & Jugos Naturales   
+==========================================
+Fecha y Hora : 2026-12-04 15:30:45
+------------------------------------------
+DETALLE DE LA ORDEN:
+
+1) Plato MEDIANA - Tostones
+   Carne: Alitas de Pollo (Extra)
+   Premium: Queso Frito (Extra)
+   Precio: $12.60
 
 TOTAL: $12.60
-------------------------------
-Con Dios de lo mio!
+------------------------------------------
+           Con Dios de lo mio!            
+==========================================
 ```
 
 ## How to run
@@ -112,7 +119,7 @@ All classes are in the package `com.pluralsight`.
 
 ## Class Diagram
 
-![Pica Pollo Chino POS - Class Diagram](docs/UML.png)
+![Pica Pollo Chino POS - Class Diagram](docs/UML.jpeg)
 
 ## Git workflow
 
