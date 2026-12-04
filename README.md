@@ -10,14 +10,15 @@ Built for the Year Up LTCA Capstone 2 ("The Custom" version) with Java 17, Maven
 
 - Home screen that keeps running until you choose Exit
 - Build a custom platter one at a time: base, size, meats, premium toppings, regular toppings, sauces, and the Extra Crocante option
-- Extra servings: choose the same topping again. Meat and premium extras cost less than the first serving
+- One extra serving per meat or premium topping: choose the same meat or premium topping a second time and it becomes "(Extra)". Extras cost less than the first serving. A third request is ignored
+- Regular toppings and sauces are free and can only be added once
 - Two signature platters (Caja Familiar and Combo Chicharrón) that the customer can customize
 - Drinks in 3 sizes and 5 flavors, and main sides
 - Order rule: an order can have zero platters, but then it needs at least one drink or main side. An empty order cannot check out
 - Checkout screen shows every line and the total. Confirm saves a receipt and goes Home. Cancel deletes the order and goes Home
-- Receipts are saved in the `receipts/` folder (created automatically) as `yyyyMMdd-HHmmss.txt`. Canceled orders make no receipt
+- Receipts are saved in `src/main/resources/receipts` as `yyyyMMdd-HHmmss.txt`. Canceled orders make no receipt
 - Bad input never crashes the program. It explains the problem and asks again
-- Colored text and a welcome banner in the console (best viewed in the IntelliJ Run window)
+- Colored text and a welcome banner on the screen (best viewed in the IntelliJ Run window). The receipt file is plain text
 
 ## Menu and prices
 
@@ -51,22 +52,28 @@ Extra Crocante costs $0.00.
 
 Drinks: Pequeña $2.00, Mediana $2.50, Grande $3.00. Main sides: $1.50 each.
 
-Example: Mediana + Tostones + Alitas de Pollo x2 + Queso Frito x2 = 7.50 + 2.00 + 1.00 + 1.50 + 0.60 = **$12.60**
+Example: Mediana + Tostones + Alitas de Pollo (extra) + Queso Frito (extra) = 7.50 + 2.00 + 1.00 + 1.50 + 0.60 = **$12.60**
 
 ## Example receipt
 
 ```
-PICA POLLO CHINO
-Date: 2026-12-02 07:01:05
-------------------------------
-1) MEDIANA Platter - Tostones
-   Meats: Alitas de Pollo, Extra Alitas de Pollo
-   Premium: Queso Frito, Extra Queso Frito
-   Price: $12.60
+==========================================
+ *  P I C A   P O L L O   C H I N O  *
+   Sabor Dominicano & Jugos Naturales   
+==========================================
+Fecha y Hora : 2026-12-04 15:30:45
+------------------------------------------
+DETALLE DE LA ORDEN:
+
+1) Plato MEDIANA - Tostones
+   Carne: Alitas de Pollo (Extra)
+   Premium: Queso Frito
+   Precio: $12.60
 
 TOTAL: $12.60
-------------------------------
-Con Dios de lo mío!
+------------------------------------------
+           Con Dios de lo mio!            
+==========================================
 ```
 
 ## How to run
@@ -84,6 +91,8 @@ mvn compile
 java -cp target/classes com.pluralsight.Main
 ```
 
+To run the tests, right-click `PricingTest` in IntelliJ and choose **Run 'PricingTest'**.
+
 ## How it works
 
 All classes are in the package `com.pluralsight`.
@@ -96,23 +105,24 @@ All classes are in the package `com.pluralsight`.
 | `Menu` | Holds every option list and price in one place |
 | `Valuable` | Interface: anything with a price and a description |
 | `Item` | A platter. Its price is the size price plus the price of each topping |
-| `Topping` | One serving with a name and a category |
+| `Topping` | One topping with a name, a category and an extra flag |
 | `Drink` | A drink with a flavor and size |
 | `MainSide` | A main side |
 | `Order` | The list of platters, drinks and main sides, the total, and the checkout rule |
-| `ReceiptManager` | Creates the receipts folder and writes the receipt file |
+| `ReceiptManager` | Writes the receipt file and builds the receipt text |
 
 ### Design decisions
 
-- **Extra servings without a quantity.** Every serving is its own `Topping` in a list. When a platter is priced, a topping is an "extra" if the same name appears earlier in the list. This keeps `Topping` simple and keeps the pricing rule in one place (`Item`).
+- **Extra servings with a flag.** Each topping appears once in the platter's list. Meat and premium toppings have an `extra` flag. When the customer picks the same meat or premium topping again, `Item.addTopping` turns the flag on, and the price adds the lower extra price. A third request returns `false` and is ignored. Regular toppings and sauces are free, so they cannot be extra.
 - **One interface for the order.** `Item`, `Drink` and `MainSide` implement `Valuable`, so `Order` keeps them all in one `ArrayList<Valuable>` and adds up the total without knowing which kind each line is. `instanceof` is used to check the checkout rule.
 - **All prices in `Menu`.** A price change touches one file.
 - **`BigDecimal` for money.** It avoids the rounding errors `double` can have.
-- **Signature platters are methods.** A signature platter is a pre-configured `Item`, so no subclass is needed.
+- **Signature platters are methods, not subclasses.** A signature platter is a pre-configured `Item`, so no subclass is needed. A subclass would also work, but the only difference between signature platters is their starting toppings, so extra classes would repeat code.
+- **Plain text receipts.** The screen version adds color. The file version has no color codes, so it opens cleanly in any text editor.
 
 ## Class Diagram
 
-![Pica Pollo Chino POS - Class Diagram](UML.png)
+![Pica Pollo Chino POS - Class Diagram](docs/UML.png)
 
 ## Git workflow
 
