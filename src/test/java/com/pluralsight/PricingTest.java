@@ -111,4 +111,25 @@ public class PricingTest {
         platterOnly.addLine(new Item("Yuca Frita", 2));
         Assertions.assertTrue(platterOnly.canCheckout());
     }
+
+    // Verifies a regular topping can't be added twice
+    @Test
+    public void aRegularToppingCannotBeAddedTwice() {
+        Item item = new Item("Yuca Frita", 1);
+        item.addTopping(new Topping("Aguacate", Topping.REGULAR));
+        boolean second = item.addTopping(new Topping("Aguacate", Topping.REGULAR));
+        Assertions.assertFalse(second);
+        Assertions.assertEquals(1, item.getToppings().size());
+    }
+
+    // Verifies a meat can only be extra once (3rd request ignored) -> $10.50
+    @Test
+    public void aMealCanOnlyBeExtraOnce() {
+        Item item = new Item("Tostones", 2);
+        item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
+        item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
+        item.addTopping(new Topping("Pica Pollo", Topping.MEAT));
+        Assertions.assertEquals(1, item.getToppings().size());
+        Assertions.assertEquals(new BigDecimal("10.50"), item.getPrice());
+    }
 }

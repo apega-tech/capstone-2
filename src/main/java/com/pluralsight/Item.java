@@ -6,9 +6,9 @@ import java.util.ArrayList;
  * A fritura platter (custom or signature). Holds a base, a size (1-3),
  * a list of Topping objects, and the Extra Crocante option.
  *
- * Extra servings work like this: every serving is added to the toppings list.
- * When the price is calculated, isExtra() checks whether the same topping name
- * already appears earlier in the list. If it does, the lower "extra" price is charged.
+ * Extra topping appears only once in the list. Meat and premium toppings have and
+ * "extra" flag that charges the lower extta price on top of the first serving.
+ * Regular toppings and sauces can't be extra.
  */
 public class Item implements Valuable {
 
@@ -44,69 +44,88 @@ public class Item implements Valuable {
         this.extraCrocante = extraCrocante;
     }
 
-    // Adding the same topping twice makes the second one an extra serving
-    public void addTopping(Topping topping) {
-        toppings.add(topping);
-    }
+    /**
+     * Returns true if the platter changed, false if the request was ignored.
+     * New topping -> added. Meat/Premium already there -> becomes extra (once).
+     * Regular topping or sauce already there -> ignored.
+     */
+    public boolean addTopping(Topping topping) {
+        Topping existing = findTopping(topping.getName());
 
-    public boolean hasTopping(String name) {
-        for (int i = 0; i < toppings.size(); i++) {
-            if (toppings.get(i).getName().equals(name)) {
-                return true;
-            }
+        if (existing == null) {
+            toppings.add(topping);
+            return true;
+        }
+
+        boolean canBeExtra = existing.getCategory().equals(Topping.MEAT)
+                 || existing.getCategory().equals(Topping.PREMIUM);
+
+        if (canBeExtra && !existing.isExtra()) {
+            existing.setExtra(true);
+            return true;
         }
         return false;
     }
 
-    // Loops backwards so the extra serving is removed first
-    // and the customer keeps their first serving
+    public boolean hasTopping(String name) {
+        return findTopping(name) != null;
+    }
+
+    /**
+     * If the topping is extra, just turn extra off (customer keeps the first serving).
+     * Otherwise remove it from the list.
+     */
     public void removeTopping(String name) {
-        for (int i = toppings.size() - 1; i >= 0; i--) {
-            if (toppings.get(i).getName().equals(name)) {
-                toppings.remove(i);
+        for (int i = 0; i < toppings.size(); i++) {
+            Topping topping = toppings.get(i);
+            if (topping.getName().equals(name)) {
+                if (topping.isExtra()) {
+                    topping.setExtra(false);
+                } else {
+                    toppings.remove(i);
+                }
                 return;
             }
         }
     }
 
-    // A topping is an "extra" if the same name appears earlier in the list
-    private boolean isExtra(int index) {
-        String name = toppings.get(index).getName();
-        for (int i = 0; i < index; i++) {
-            if (toppings.get(i).getName().equals(name)) {
-                return true;
+    // Finds the topping with this number, or returns null if the platter doesn't have it
+    public Topping findTopping(String name){
+        for (Topping topping : toppings) {
+            if (topping.getName().equals(name)) {
+                return topping;
             }
         }
-        return false;
+        return null;
     }
 
-    // Meat and premium toppings cost money (first-serving price or extra price).
-    // Regular toppings and sauces are free.
-    private BigDecimal getToppingPrice(int index) {
-        Topping topping = toppings.get(index);
-        boolean extra = isExtra(index);
+    /**
+     * Meat and premium cost money, the extra price is added on top if extra is on.
+     * Regular toppings and sauces are free.
+     */
+    private BigDecimal getToppingPrice(Topping topping) {
+        BigDecimal price = new BigDecimal("0.00");
 
         if (topping.getCategory().equals(Topping.MEAT)) {
-            if (extra) {
-                return Menu.getExtraMeatPrice(size);
+            price = Menu.getMeatPrice(size);
+            if (topping.isExtra()) {
+                price = price.add(Menu.getExtraMeatPrice(size));
             }
-            return Menu.getMeatPrice(size);
-        }
-        if (topping.getCategory().equals(Topping.PREMIUM)) {
-            if (extra) {
-                return Menu.getExtraPremiumPrice(size);
+        } else if (topping.getCategory().equals(Topping.PREMIUM)) {
+            price = Menu.getPremiumPrice(size);
+            if (topping.isExtra()){
+                price = price.add(Menu.getExtraPremiumPrice(size));
             }
-            return Menu.getPremiumPrice(size);
         }
-        return new BigDecimal("0.00");
+        return price;
     }
 
     // Platter price = size price + the price of every topping
     @Override
     public BigDecimal getPrice() {
         BigDecimal total = Menu.getBasePrice(size);
-        for (int i = 0; i < toppings.size(); i++) {
-            total = total.add(getToppingPrice(i));
+        for (Topping topping : toppings) {
+            total = total.add(getToppingPrice(topping));
         }
         return total;
     }
@@ -115,16 +134,15 @@ public class Item implements Valuable {
     // Returns "" when the platter has nothing in that category.
     private String describeCategory(String label, String category) {
         String line = "";
-        for (int i = 0; i < toppings.size(); i++) {
-            Topping topping = toppings.get(i);
+        for (Topping topping : toppings) {
             if (topping.getCategory().equals(category)) {
                 if (!line.equals("")) {
                     line = line + ", ";
                 }
-                if (isExtra(i)) {
-                    line = line + "Extra ";
-                }
                 line = line + topping.getName();
+                if (!line.equals("")) {
+                    line = line + " (Extra)";
+                }
             }
         }
         if (line.equals("")) {

@@ -1,10 +1,8 @@
 package com.pluralsight;
 
 /**
- * One serving of a topping or sauce on a platter.
- * A Topping only knows its name and its category. The Item decides the price,
- * because the price depends on the platter size and on whether this is the
- * first serving of that kind or an extra one.
+ * A Topping only knows its name, its category and whether it is an extra.
+ * The Item decides the price, because the price depends on the platter size.
  */
 public class Topping {
 
@@ -16,6 +14,15 @@ public class Topping {
 
     private String name;
     private String category;
+    private boolean extra;
+
+    public boolean isExtra(){
+        return extra;
+    }
+
+    public void setExtra(boolean extra){
+        this.extra = extra;
+    }
 
     public Topping(String name, String category) {
         this.name = name;

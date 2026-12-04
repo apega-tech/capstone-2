@@ -147,7 +147,7 @@ public class UserInterface {
         if (item != null) {
             if (choice != 1) {
                 System.out.println("\n" + item.getDescription());
-                if (input.readYesNo("¿Le metemo' mano a este plato? (y/n): ")) { // CUSTOMIZE THIS PLATTER?
+                if (input.readYesNo("¿Le metemo' mano a este plato? (s/n): ")) { // CUSTOMIZE THIS PLATTER?
                     customizeItem(item);
                 }
             }
@@ -181,7 +181,7 @@ public class UserInterface {
         Item item = new Item(bases[baseChoice - 1], size);
         chooseAllToppings(item);
 
-        boolean crocante = input.readYesNo("\n¿Lo quiere' bien crocante? (y/n): "); // EXTRA CRISPY?
+        boolean crocante = input.readYesNo("\n¿Lo quiere' bien crocante? (s/n): "); // YOU WANT IT EXTRA CRISPY? (Y/N)
         item.setExtraCrocante(crocante);
         return item;
     }
@@ -219,12 +219,16 @@ public class UserInterface {
                 done = true;
             } else {
                 String name = options[choice - 1];
-                if (item.hasTopping(name)) {
-                    System.out.println(GREEN + "  -> Se agregó extra " + name + RESET); // ADDED EXTRA
+                boolean alreadyHad = item.hasTopping(name);
+                boolean changed = item.addTopping(new Topping(name, category));
+
+                if (!changed) {
+                    System.out.println(YELLOW + "  -> Ya tiene " + name + RESET); // ALREADY HAS
+                } else if (alreadyHad) {
+                    System.out.println(GREEN + "  -> Se agrego extra " + name + RESET); // ADDED EXTRA
                 } else {
-                    System.out.println(GREEN + "  -> Se agregó " + name + RESET); // ADDED
+                    System.out.println(GREEN + "  -> Se agrego " + name + RESET); // ADDED
                 }
-                item.addTopping(new Topping(name, category));
             }
         }
     }
@@ -262,7 +266,11 @@ public class UserInterface {
             return;
         }
         for (int i = 0; i < toppings.size(); i++) {
-            System.out.println((i + 1) + ") " + toppings.get(i).getName());
+            String label = toppings.get(i).getName();
+            if (toppings.get(i).isExtra()){
+                label = label + " (Extra)";
+            }
+            System.out.println((i + 1) + ") " + label);
         }
         int choice = input.readInt("¿Cuál le sacamo'? (0 pa' volver): ", 0, toppings.size()); // REMOVE WHICH ONE? (0 TO GO BACK)
         if (choice != 0) {

@@ -46,14 +46,14 @@ public class ConsoleInput {
             System.out.print(prompt);
             String text = scanner.nextLine().trim().toLowerCase();
 
-            if (text.equals("y") || text.equals("yes")) {
+            if (text.equals("y") || text.equals("yes") || text.equals("s") || text.equals("si") ) {
                 answer = true;
                 valid = true;
             } else if (text.equals("n") || text.equals("no")) {
                 answer = false;
                 valid = true;
             } else {
-                System.out.println("Eliga s/n: ");
+                System.out.println("Eliga s/n: "); // CHOOSE Y/N
             }
         }
         return answer;
